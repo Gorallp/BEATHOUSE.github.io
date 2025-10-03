@@ -1,0 +1,43 @@
+
+<link rel="stylesheet" href="ESTILOS/E2.css">
+
+<body>
+  <section class="form-talleres">
+    <h2>Inscripción a Servicios – Talleres</h2>
+    <form action="#" method="post">
+      
+      <!-- Nombre completo -->
+      <label for="nombre">Nombre completo:</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" required>
+
+      <!-- Correo -->
+      <label for="correo">Correo electrónico:</label>
+      <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+
+      <!-- Teléfono -->
+      <label for="telefono">Teléfono:</label>
+      <input type="tel" id="telefono" name="telefono" placeholder="999-999-999" required>
+
+      <!-- Selección de taller -->
+      <label for="taller">Selecciona el taller:</label>
+      <select id="taller" name="taller" required>
+        <option value="">-- Elige un taller --</option>
+        <option value="guitarra">Clases de Guitarra</option>
+        <option value="piano">Clases de Piano</option>
+        <option value="canto">Clases de Canto</option>
+        <option value="percusion">Percusión</option>
+      </select>
+
+      <!-- Fecha de inicio -->
+      <label for="fecha">Fecha de inicio:</label>
+      <input type="date" id="fecha" name="fecha" required>
+
+      <!-- Comentarios -->
+      <label for="mensaje">Comentarios adicionales:</label>
+      <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe aquí tus dudas o detalles..."></textarea>
+
+      <!-- Botón -->
+      <button type="submit">Inscribirme</button>
+    </form>
+  </section>
+</body>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pago del Instrumento</title>
+
+  <link rel="stylesheet" href="ESTILOS/E7.css">
+</head>
+
+<body>
+  <h2>Elige tu método de pago</h2>
+  <div class="botones">
+    <button onclick="mostrarFormulario('efectivo')">Pago en Efectivo</button>
+    <button onclick="mostrarFormulario('billetera')">Billetera Virtual</button>
+    <button onclick="mostrarFormulario('deposito')">Depósito Bancario</button>
+  </div>
+
+  <div id="formulario"></div>
+
+  <script>
+    const producto = JSON.parse(localStorage.getItem("productoSeleccionado")) || {nombre:"Instrumento", precioFinal:100};
+    const formulario = document.getElementById("formulario");
+
+    function mostrarFormulario(tipo) {
+      let camposCliente = `
+        <label>Nombre completo:</label>
+        <input type="text" placeholder="Ingrese su nombre" required><br>
+        <label>DNI:</label>
+        <input type="text" placeholder="Ingrese su DNI" required><br>
+        <label>Correo electrónico:</label>
+        <input type="email" placeholder="Ingrese su correo" required><br>
+      `;
+
+      if (tipo === "efectivo") {
+        formulario.innerHTML = `
+          <h3>Pago en Efectivo</h3>
+          <form onsubmit="generarBoleta(event, 'Efectivo')">
+            ${camposCliente}
+            <p>Presentar el monto exacto al momento de la entrega.</p>
+            <p><b>Total a pagar: s/.${producto.precioFinal.toFixed(2)}</b></p>
+            <button type="submit">Generar Boleta</button>
+          </form>
+        `;
+      } else if (tipo === "billetera") {
+        formulario.innerHTML = `
+          <h3>Billetera Virtual</h3>
+          <form onsubmit="generarBoleta(event, 'Billetera Virtual')">
+            ${camposCliente}
+            <label>Número de celular:</label>
+            <input type="text" placeholder="Ingrese su número" required><br>
+            <p><b>Total a pagar: s/.${producto.precioFinal.toFixed(2)}</b></p>
+            <button type="submit">Generar Boleta</button>
+          </form>
+        `;
+      } else if (tipo === "deposito") {
+        formulario.innerHTML = `
+          <h3>Depósito Bancario</h3>
+          <form onsubmit="generarBoleta(event, 'Depósito Bancario')">
+            ${camposCliente}
+            <label>Número de cuenta:</label>
+            <input type="text" placeholder="Ingrese su cuenta" required><br>
+            <p><b>Total a pagar: s/.${producto.precioFinal.toFixed(2)}</b></p>
+            <button type="submit">Generar Boleta</button>
+          </form>
+        `;
+      }
+    }
+
+    function generarBoleta(event, metodo) {
+      event.preventDefault();
+      alert(`✅ Boleta generada con éxito.\nMétodo: ${metodo}\nProducto: ${producto.nombre}\nTotal: s/.${producto.precioFinal.toFixed(2)}`);
+    }
+  </script>
+</body>
+
+</html>
